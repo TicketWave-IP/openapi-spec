@@ -23,7 +23,7 @@ A single [`openapi.yaml`](./openapi.yaml) describing two API namespaces:
 | `/api/v1/*` | Read tenant resources — events, ticket tiers, orders. | `plugin:read` (+ optional `plugin:pii` to unmask buyers) | 120 req/min/key |
 | `/api/v2/*` | The commerce engine — register resources, write rules, ask for `ALLOW` / `DENY` / `REVIEW`, replay, dispute, override. | `plugin:read` for GETs, `plugin:write` for state changes | 240 req/min/key |
 
-**Current shape (v1.0.0, as stubkin.com serves it):**
+**Current shape (v1.0.2, as stubkin.com serves it):**
 
 - 26 paths
 - 37 operations
@@ -62,7 +62,7 @@ Swap `-g typescript-fetch` for `python`, `go`, `rust`, `java`, `csharp`, etc. Th
 
 ### Prefer not to vendor it?
 
-You do not have to. The same spec is served at <https://stubkin.com/openapi.yaml>. This file was copied from it byte for byte on 14 December 2026; if the two ever differ, the copy stubkin.com serves describes the live API, and an issue here is welcome.
+You do not have to. The same spec is served at <https://stubkin.com/openapi.yaml>. This file was copied from it byte for byte on 14 December 2026, and both copies then moved to version 1.0.2 together; if the two ever differ, the copy stubkin.com serves describes the live API, and an issue here is welcome.
 
 ---
 

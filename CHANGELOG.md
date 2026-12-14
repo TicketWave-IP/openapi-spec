@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
-`openapi.yaml` copied byte for byte from <https://stubkin.com/openapi.yaml> (read 2026-12-14), so the repository and the hosted copy match again. No paths, operations or schemas changed: the two files differed only in naming, URLs and `info.version`.
+`openapi.yaml` copied byte for byte from <https://stubkin.com/openapi.yaml> (read 2026-12-14), then both copies set to version `1.0.2`, so the repository and the hosted copy match again. No paths, operations or schemas changed: the two files differed only in naming, URLs and `info.version`.
 
 ### Changed
 
@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - `servers`: the single server `https://stubkin.com` (was `access.ticketwavehq.com` and `ticketwavehq.com`).
 - `info.contact`, `info.license` and the API key URL point at stubkin.com.
 - Internal package names in schema descriptions read `@stubkin/...`.
-- `info.version` reads `1.0.0`, as the hosted copy does, although `v1.0.1` was tagged here on 2026-06-28. The next release should bump both copies together.
+- `info.version` reads `1.0.2`, so the version only moves forward past the `v1.0.1` tagged here on 2026-06-28 (the hosted copy said `1.0.0`). stubkin.com's copy moves to `1.0.2` in TicketWave-Cloud/ticketwave#998, so the two files match again once both merge (governance decision D12, 2026-12-14).
 - README: no claim of an official `@ticketwave/sdk` package or of clients "we ship" (nothing is published); corrected surface counts (52 schemas, 13 tags); Stubkin links.
 
 ## [1.0.1] — 2026-06-28

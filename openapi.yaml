@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Stubkin API
-  version: 1.0.0
+  version: 1.0.2
   summary: Public REST API for Stubkin events, orders, and the access-decision engine.
   description: |
     The Stubkin public API is a JSON-over-HTTPS REST surface in two namespaces:
