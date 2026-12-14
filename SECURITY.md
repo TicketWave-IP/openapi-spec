@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-If you believe you have found a security vulnerability in the TicketWave API surface described by this spec, or in any TicketWave-operated service, please **do not** open a public GitHub issue.
+If you believe you have found a security vulnerability in the Stubkin API surface described by this spec, or in any service TicketWave HQ Ltd operates, please **do not** open a public GitHub issue.
 
 Instead, report it privately to:
 
@@ -29,7 +29,7 @@ Out of scope (report to the project that owns them instead):
 
 - Vulnerabilities in third-party SDK generators (OpenAPI Generator, Stainless, Redocly).
 - Issues in client code generated *from* this spec by third parties.
-- Spam, social engineering, or denial-of-service attempts against TicketWave staff.
+- Spam, social engineering, or denial-of-service attempts against TicketWave HQ Ltd staff.
 
 ## Safe-harbour
 

@@ -1,6 +1,6 @@
-# Contributing to TicketWave OpenAPI spec
+# Contributing to the Stubkin OpenAPI spec
 
-Thank you for opening an issue or PR. This repository holds the single canonical OpenAPI 3.1 document for the TicketWave API. Because downstream SDKs and the official documentation viewer are generated from `openapi.yaml`, even small changes can ripple — please follow the rules below.
+Thank you for opening an issue or PR. This repository holds the OpenAPI 3.1 document for the Stubkin API. Because generated clients and the documentation viewer at stubkin.com read `openapi.yaml`, even small changes can ripple — please follow the rules below.
 
 ## Ground rules
 
@@ -10,7 +10,8 @@ Thank you for opening an issue or PR. This repository holds the single canonical
   - `minor` — additive only (new endpoints, optional fields, new enum values).
   - `major` — breaking changes. 30-day advance notice required.
 - **Changelog every release.** Add a `[x.y.z] — YYYY-MM-DD` block to [`CHANGELOG.md`](./CHANGELOG.md).
-- **Brand canon.** The product is the **TicketWave API** (not "Access API"). URLs use the apex `ticketwavehq.com` — no `www.` prefix.
+- **Brand canon.** The product is the **Stubkin API** (it was the TicketWave API until 18 October 2026). URLs use `https://stubkin.com`. TicketWave HQ Ltd is the company, named only where the legal entity is meant.
+- **Keep it in step with stubkin.com.** `openapi.yaml` should match <https://stubkin.com/openapi.yaml> byte for byte; say in the PR if a change needs the app's copy updated too.
 
 ## Local checks
 

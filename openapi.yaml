@@ -1,10 +1,10 @@
 openapi: 3.1.0
 info:
-  title: TicketWave API
-  version: 1.0.1
-  summary: Public REST API for TicketWave events, orders, and the access-decision engine.
+  title: Stubkin API
+  version: 1.0.0
+  summary: Public REST API for Stubkin events, orders, and the access-decision engine.
   description: |
-    The TicketWave public API is a JSON-over-HTTPS REST surface in two namespaces:
+    The Stubkin public API is a JSON-over-HTTPS REST surface in two namespaces:
 
     - `/api/v1/*` reads tenant resources — events, ticket tiers, orders. Bearer
       token, scope `plugin:read` (with optional `plugin:pii` to unmask buyer
@@ -14,7 +14,7 @@ info:
       and override. Rate-limited at 240 req/min/key. Scopes are
       `plugin:read` for GETs and `plugin:write` for state-changing routes.
 
-    Key management lives at https://ticketwavehq.com/dashboard/settings/api-keys.
+    Key management lives at https://stubkin.com/dashboard/settings/api-keys.
     Tokens look like `tw_live_xxxxxxxxxxxxxxxx` and are passed in the
     `Authorization: Bearer` header.
 
@@ -29,17 +29,18 @@ info:
     looked like at this point in time". Future versions of this spec will
     pin those shapes once they harden.
   contact:
-    name: TicketWave Developer Relations
-    email: developers@ticketwavehq.com
-    url: https://ticketwavehq.com/developers
+    name: Stubkin Developer Relations
+    email: developers@stubkin.com
+    url: https://stubkin.com/developers
   license:
-    name: Proprietary — TicketWave Public API Terms
-    url: https://ticketwavehq.com/terms
+    name: Proprietary — Stubkin Public API Terms
+    url: https://stubkin.com/terms
 servers:
-  - url: https://access.ticketwavehq.com
-    description: Production (public canonical)
-  - url: https://ticketwavehq.com
-    description: Production (dashboard alias — same deployment)
+  # The API is served by the Stubkin app on stubkin.com.
+  # www.ticketwavehq.com and ticketwavehq.com are the corporate site, where
+  # /api/* is a 404; access.ticketwavehq.com redirects to stubkin.com.
+  - url: https://stubkin.com
+    description: Production
 tags:
   - name: meta
     description: API index / surface discovery
@@ -1150,9 +1151,9 @@ components:
       scheme: bearer
       bearerFormat: tw_live_*
       description: |
-        TicketWave API key. Format `tw_live_xxxxxxxxxxxxxxxx`. Pass via
+        Stubkin API key. Format `tw_live_xxxxxxxxxxxxxxxx`. Pass via
         `Authorization: Bearer <key>`. Manage at
-        `https://ticketwavehq.com/dashboard/settings/api-keys`.
+        `https://stubkin.com/dashboard/settings/api-keys`.
   parameters:
     PageQuery:
       name: page
@@ -1532,18 +1533,18 @@ components:
       type: string
       description: |
         Kinds of resource the access engine governs. Source of truth is
-        `ACCESS_RESOURCE_KINDS` in `@ticketwave/db/schema`.
+        `ACCESS_RESOURCE_KINDS` in `@stubkin/db/schema`.
       enum: [event, ticket, door, api_route]
     ActorKind:
       type: string
       description: |
         Kinds of actor in the access engine. Source of truth is
-        `ACCESS_ACTOR_KINDS` in `@ticketwave/db/schema`.
+        `ACCESS_ACTOR_KINDS` in `@stubkin/db/schema`.
       enum: [user, anonymous, service, device]
     AccessRuleEffect:
       type: string
       description: |
-        Source of truth is `ACCESS_RULE_EFFECTS` in `@ticketwave/db/schema`.
+        Source of truth is `ACCESS_RULE_EFFECTS` in `@stubkin/db/schema`.
       enum: [allow, deny, challenge]
     AccessResource:
       type: object
@@ -1795,7 +1796,7 @@ components:
           enum: [0, 1, 2]
         readiness:
           # TODO Shape provided by `checkStage1Readiness` in
-          # @ticketwave/access-core; passed through verbatim.
+          # @stubkin/access-core; passed through verbatim.
           type: object
           additionalProperties: true
     SetAccessCoreStage:
@@ -1987,7 +1988,7 @@ components:
           type: string
           description: |
             One of the values declared in `OVERRIDE_ACTIONS` in
-            `@ticketwave/access-core`.
+            `@stubkin/access-core`.
         reason:
           type: string
           minLength: 1
@@ -2007,7 +2008,7 @@ components:
     DisputeStatus:
       type: string
       description: |
-        Source of truth is `ACCESS_DISPUTE_STATUSES` in `@ticketwave/db/schema`.
+        Source of truth is `ACCESS_DISPUTE_STATUSES` in `@stubkin/db/schema`.
       enum: [open, in_review, resolved, withdrawn]
     DisputeType:
       type: string
@@ -2042,13 +2043,13 @@ components:
           type: string
           description: |
             One of the values declared in `RESOLUTION_ACTIONS` in
-            `@ticketwave/access-core`.
+            `@stubkin/access-core`.
         notes:
           type: string
           maxLength: 4000
     DisputeResolution:
       # TODO Resolution shape is returned by `resolveDispute` in
-      # `@ticketwave/access-core`.
+      # `@stubkin/access-core`.
       type: object
       additionalProperties: true
     EventSubscription:
@@ -2118,7 +2119,7 @@ components:
     IdentityProvider:
       type: string
       description: |
-        Source of truth is `IDENTITY_PROVIDERS` in `@ticketwave/access-core`.
+        Source of truth is `IDENTITY_PROVIDERS` in `@stubkin/access-core`.
       enum:
         - eudi
         - gov_uk_one_login
