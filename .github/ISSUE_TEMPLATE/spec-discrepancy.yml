@@ -1,5 +1,5 @@
 name: Spec discrepancy
-description: Report a difference between this OpenAPI spec and the live TicketWave API.
+description: Report a difference between this OpenAPI spec and the live Stubkin API.
 title: "[spec-discrepancy] <short summary>"
 labels:
   - spec-discrepancy
